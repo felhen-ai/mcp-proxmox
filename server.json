@@ -6,12 +6,12 @@
     "url": "https://github.com/felhen-ai/mcp-proxmox",
     "source": "github"
   },
-  "version": "1.2.4",
+  "version": "1.2.5",
   "packages": [
     {
       "registryType": "pypi",
       "identifier": "mcp-proxmox",
-      "version": "1.2.4",
+      "version": "1.2.5",
       "transport": {
         "type": "stdio"
       }

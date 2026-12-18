@@ -284,19 +284,18 @@ Proxmox commonly runs on port `8006`, so check that `PROXMOX_HOST` and `PROXMOX_
 ```bash
 git clone https://github.com/felhen-ai/mcp-proxmox.git
 cd mcp-proxmox
-python -m venv .venv
-source .venv/bin/activate
-pip install -e ".[dev]"
+uv sync --locked --extra dev
 
-# Run tests
-pytest
+# Run tests and check the installed CLI over stdio
+uv run --no-sync pytest
+uv run --no-sync python tests/stdio_smoke.py
 
-# Lint
-ruff check src/ tests/
-ruff format src/ tests/
+# Lint and check formatting
+uv run --no-sync ruff check src/ tests/
+uv run --no-sync ruff format --check src/ tests/
 
 # Type check
-mypy src/
+uv run --no-sync mypy src/
 ```
 
 ## License
